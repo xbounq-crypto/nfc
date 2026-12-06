@@ -103,11 +103,6 @@ footer a{display:block;text-decoration:none;padding:4px 0}
 .tabs button{transition:transform .12s,box-shadow .12s,background .2s,border-color .2s}
 
 
-
-
-
-
-
 .tab{transform:perspective(700px) translateX(var(--tx,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateY(var(--gy,0deg)) rotate(var(--rot,0deg)) scale(var(--sc,1)) scale(var(--gs,1));transform-style:preserve-3d;transition:background .4s,color .4s;will-change:transform}
 .sl{transition:transform .3s ease-out,opacity .3s!important}
 .cv{display:block;width:min(440px,100%);aspect-ratio:1/1.12;margin:0 auto;touch-action:pan-y}
@@ -157,17 +152,8 @@ footer a{display:block;text-decoration:none;padding:4px 0}
 
 @media (max-width:860px){header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.arr,.gd button{-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-.logo svg{color:var(--logo);filter:var(--glow)}
+.logo img{height:30px;width:auto;display:block}
 
-
-#price{scroll-margin-top:68px}
-#pg .card{transition:border-color .3s,box-shadow .3s}
-#pg .card.hl{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 28px color-mix(in srgb,var(--acc) 35%,transparent)}
-.pr{font-size:1.9rem;font-weight:700;line-height:1.2;margin:6px 0 14px}.pr small{display:block;font-size:.9rem;font-weight:500;color:var(--mut);margin-top:2px}
-#pg dl{margin:0 0 12px}#pg dt{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}#pg dd{margin:2px 0 10px}
-.pn{margin-top:28px;padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.pn2{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin-top:14px}.pn2 p{margin:0}
-@media (max-width:760px){.pn2{grid-template-columns:1fr}}
 
 .dots{display:flex;gap:10px;margin-top:16px}.dots[hidden]{display:none}
 .dots button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer;transition:background .2s,transform .2s}
@@ -180,3 +166,21 @@ footer a{display:block;text-decoration:none;padding:4px 0}
 .tagl{font-size:.7rem;letter-spacing:.14em;margin:6px 0 0;color:var(--sea);font-weight:600}
 
 .arr[hidden],.gd[hidden]{display:none}
+
+.stage{width:min(100%,520px);aspect-ratio:var(--ar,4/5);transition:aspect-ratio .3s;margin:0 auto;padding:0}
+#sw{width:100%;height:100%;aspect-ratio:auto}
+#fch[hidden]{display:none}
+@media (max-width:860px){
+.sw{gap:0}
+.sw>div:first-child{display:contents}
+.sw>div:first-child>*:not(.tl):not(.tabs){order:2}
+.sw .stage{order:1;margin:20px auto 0}
+}
+
+/* иконки сервисов вместо точек: 2ГИС / Яндекс, соцсети */
+.dots:has(.ic){gap:16px;padding:6px}
+.dots button.ic{flex:none;width:32px;height:32px;aspect-ratio:1;border-radius:50%;background:none;opacity:.55;transform:none;box-shadow:none;-webkit-tap-highlight-color:transparent;transition:opacity .2s,box-shadow .2s}
+.dots button.ic::after{inset:-7px;border-radius:50%}
+.dots button.ic img{display:block;width:100%;height:100%;border-radius:50%}
+.dots button.ic:hover{opacity:1}
+.dots button.ic[aria-current="true"]{background:none;transform:none;opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--btn)}
